@@ -4,5 +4,6 @@ export * from './dropdown';
 export * from './list';
 export * from './loading-overlay';
 export * from './modal';
+export * from './notice';
 export * from './table';
 export * from './tag';

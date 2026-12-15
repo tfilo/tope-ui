@@ -53,9 +53,9 @@ once in your application's main css file like this:
     --color-success-dark: #004700;
     --color-success-light: #b3e1b1;
 
-    --color-warning: oklch(85.2% 0.199 91.936);
-    --color-warning-dark: oklch(85.2% 0.199 91.936);
-    --color-warning-light: oklch(85.2% 0.199 91.936);
+    --color-warning: #b45309;
+    --color-warning-dark: #92400e;
+    --color-warning-light: #fde68a;
 
     --color-danger: #a72416;
     --color-danger-dark: #7c1a0e;
@@ -301,6 +301,7 @@ strings are not UTC timestamps.
 - **List**
 - **LoadingOverlay**
 - **Modal**
+- **Notice**
 - **Table**
 - **Tag**
 

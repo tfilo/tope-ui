@@ -1,6 +1,6 @@
 import { expect, fn } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { MapIcon } from '@heroicons/react/16/solid';
+import { MapIcon, PencilIcon, PlusIcon } from '@heroicons/react/16/solid';
 
 import { Content } from '../content';
 import { Header } from '../header';
@@ -99,5 +99,31 @@ export const WithTitleAsH3: Story = {
         title: 'This is H3 title',
         titleType: 'h3',
         children: Default.args?.children
+    }
+};
+
+export const WithActions: Story = {
+    args: {
+        title: 'Project details',
+        onBack: fn(),
+        actions: [
+            { label: 'Pridať', icon: PlusIcon, onClick: fn() },
+            { label: 'Upraviť', icon: PencilIcon, onClick: fn(), variant: 'outline', disabled: true }
+        ],
+        'data-testid': 'page',
+        children: 'Actions sit beside the title and wrap to full-width lines on small screens.'
+    },
+    play: async ({ args, canvas, userEvent }) => {
+        await userEvent.click(canvas.getByRole('button', { name: 'Pridať' }));
+        await expect(args.actions![0].onClick).toHaveBeenCalledOnce();
+        await expect(canvas.getByRole('button', { name: 'Upraviť' })).toBeDisabled();
+        await expect(canvas.getByTestId('page_action_0')).toHaveTextContent('Pridať');
+    }
+};
+
+export const ActionsWithoutTitle: Story = {
+    args: {
+        actions: [{ label: 'Pridať', icon: PlusIcon, onClick: fn() }],
+        children: 'Actions are displayed even without title and back button.'
     }
 };

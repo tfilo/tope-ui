@@ -149,6 +149,7 @@ Props that are always overridden internally even if passed: `name` (taken from t
 - Without `allowEmptyOption`, a single select cannot be cleared (a selected value can only be replaced), and in `multiple` mode the last selected tag cannot be removed. Selecting an already selected option unselects it only when removal is allowed.
 - The dropdown closes after each selection, also in `multiple` mode, and focus returns to the trigger button.
 - Keyboard: `ArrowDown` on the trigger opens the list and focuses the first enabled option, `ArrowDown` / `ArrowUp` move through options (groups are skipped over), `Enter` selects, `Escape` closes. The list also closes on click outside.
+- Typing while the list is open focuses the first enabled option whose `label` starts with the typed text, ignoring case and diacritics. Repeating one letter moves through its matches. The value changes only after `Enter`. The typed text resets after a 500 ms pause; until then `Space` is part of it, otherwise `Space` selects.
 - The dropdown list is limited to about 5 rows and scrolls.
 - Validation errors are displayed only after the field is touched (focus leaves the component) or after a form submit attempt.
 - Texts come from the library localization (`setLocalization`), Slovak by default. The empty list shows `localization.noOptions`.

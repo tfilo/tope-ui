@@ -16,8 +16,8 @@ const theme = {
         `rounded-sm border border-default ${hasOnClick ? 'card-main cursor-pointer' : 'cursor-default'} flex w-full ${compactOnMobile ? 'items-start gap-sm p-sm max-tablet:bg-none! tablet:aspect-square tablet:flex-col tablet:items-stretch tablet:gap-none tablet:p-none' : 'aspect-square flex-col'}`,
     description: (hasOnAction: boolean, compactOnMobile: boolean) =>
         compactOnMobile
-            ? `min-w-0 flex-1 text-left text-sm max-tablet:wrap-anywhere tablet:flex-initial tablet:bg-secondary-light/60 tablet:p-lg tablet:text-justify tablet:text-base ${hasOnAction ? 'pr-[36px]' : ''}`
-            : 'bg-secondary-light/60 p-lg text-justify text-base',
+            ? `min-w-0 flex-1 text-left text-sm max-tablet:wrap-anywhere tablet:flex-initial tablet:bg-secondary-extra-light/80 tablet:p-lg tablet:text-justify tablet:text-base ${hasOnAction ? 'pr-[36px]' : ''}`
+            : 'bg-secondary-extra-light/80 p-lg text-justify text-base',
     title: (compactOnMobile: boolean) => `text-headline-5 ${compactOnMobile ? 'max-tablet:text-[1rem]' : ''}`,
     descriptionText: (compactOnMobile: boolean) => `text-default ${compactOnMobile ? 'text-sm tablet:text-base' : ''}`,
     spacer: (compactOnMobile: boolean) =>

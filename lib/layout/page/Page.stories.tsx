@@ -145,18 +145,23 @@ export const ActionsMenuOnMobile: Story = {
     }
 };
 
-/** A single icon-only action stays beside the title, also on small screens. */
-export const SingleIconActionOnMobile: Story = {
+/** On small screens, a single action stays beside the title and shows only its icon. */
+export const SingleActionOnMobile: Story = {
     args: {
         title: 'Project details',
         onBack: fn(),
-        actions: [{ label: 'Upraviť', icon: PencilIcon, onClick: fn(), variant: 'outline', showChildren: false }],
+        actions: [{ label: 'Upraviť', icon: PencilIcon, onClick: fn(), variant: 'outline' }],
         children: 'The edit icon stays in the title line.'
     },
     globals: { viewport: { value: 'mobile1' } },
     play: async ({ args, canvas, userEvent }) => {
         await expect(canvas.queryByRole('button', { name: 'Akcie' })).not.toBeInTheDocument();
-        await userEvent.click(canvas.getByRole('button', { name: 'Upraviť' }));
+        await expect(canvas.getByText('Upraviť')).not.toBeVisible();
+
+        const button = canvas.getByRole('button', { name: 'Upraviť' });
+        await expect(button).toHaveAttribute('title', 'Upraviť');
+        await expect(button).toHaveStyle({ width: '32px', height: '32px' });
+        await userEvent.click(button);
         await expect(args.actions![0].onClick).toHaveBeenCalledOnce();
     }
 };
@@ -165,5 +170,9 @@ export const ActionsWithoutTitle: Story = {
     args: {
         actions: [{ label: 'Pridať', icon: PlusIcon, onClick: fn() }],
         children: 'Actions are displayed even without title and back button.'
+    },
+    play: async ({ canvas }) => {
+        await expect(canvas.getByText('Pridať')).toBeVisible();
+        await expect(canvas.getByText('Pridať')).toHaveStyle({ color: 'rgb(255, 255, 255)' });
     }
 };

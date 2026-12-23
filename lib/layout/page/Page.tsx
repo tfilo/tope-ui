@@ -12,6 +12,8 @@ const theme = {
     heading: 'flex min-w-0 flex-1 items-center gap-sm tablet:gap-md desktop:gap-lg',
     title: 'min-w-0 wrap-break-word text-headline-1',
     actions: (hasMenu: boolean) => `ml-auto flex shrink-0 flex-row gap-md ${hasMenu ? 'max-mobile:hidden' : ''}`,
+    singleAction: 'min-w-[32px] min-h-[32px] max-mobile:min-w-[32px] max-mobile:px-none',
+    singleActionLabel: 'text-inherit max-mobile:hidden',
     actionsMenu: 'tope-ui-page-actions ml-auto shrink-0 mobile:hidden'
 } as const;
 
@@ -21,8 +23,8 @@ const theme = {
 export const Page: React.FC<PageProps> = ({ children, title, titleType = 'h1', onBack, actions, 'data-testid': dataTestId }) => {
     const hasTitle = isNotBlank(title);
     const hasActions = actions !== undefined && actions.length > 0;
-    // On small screens the actions are replaced by a menu, except for a single icon-only action.
-    const hasMenu = hasActions && (actions.length > 1 || actions[0].showChildren !== false);
+    // On small screens multiple actions are replaced by a menu, a single action shows only its icon.
+    const hasMenu = hasActions && actions.length > 1;
     const Title: ElementType = titleType;
 
     return (
@@ -66,8 +68,10 @@ export const Page: React.FC<PageProps> = ({ children, title, titleType = 'h1', o
                                     variant={action.variant ?? 'primary'}
                                     data-testid={dataTestId ? `${dataTestId}_action_${index}` : undefined}
                                     showChildren={action.showChildren}
+                                    title={hasMenu ? undefined : action.label}
+                                    additionalClassName={hasMenu ? undefined : theme.singleAction}
                                 >
-                                    {action.label}
+                                    {hasMenu ? action.label : <span className={theme.singleActionLabel}>{action.label}</span>}
                                 </Button>
                             ))}
                         </div>

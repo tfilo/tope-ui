@@ -44,6 +44,9 @@
         "test-storybook": "vitest --project=storybook",
         "prepare": "husky"
     },
+    "engines": {
+        "node": ">=26.6.0"
+    },
     "peerDependencies": {
         "@tanstack/react-form": "^1.33.0",
         "react": "^19.3.0",

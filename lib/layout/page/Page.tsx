@@ -62,6 +62,7 @@ export const Page: React.FC<PageProps> = ({ children, title, titleType = 'h1', o
                                     disabled={action.disabled}
                                     variant={action.variant ?? 'primary'}
                                     data-testid={dataTestId ? `${dataTestId}_action_${index}` : undefined}
+                                    showChildren={action.showChildren}
                                 >
                                     {action.label}
                                 </Button>

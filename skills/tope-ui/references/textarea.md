@@ -77,6 +77,7 @@ Validation is done by TanStack Form validators on the field. `required` is visua
 | ------------- | --------------------------------------------- | -------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `label`       | `string`                                      | No       | -                    | Label rendered above the textarea and linked to it via `htmlFor`.                                                                                          |
 | `required`    | `boolean`                                     | No       | `false`              | **Visual only**: shows a red asterisk and sets the native `required` attribute. It does not validate in TanStack Form.                                     |
+| `hint`        | `string`                                      | No       | -                    | Hint displayed below the field, above any error messages.                                                                                                  |
 | `error`       | `string`                                      | No       | -                    | Externally provided error message. When set (not `undefined`), it **replaces** the field validation errors. Leave it `undefined` to show validator errors. |
 | `maxLength`   | `number`                                      | No       | -                    | Native maximum length. Also shows a `count/maxLength` counter under the field, hidden while an error is displayed.                                         |
 | `rows`        | `number`                                      | No       | `4`                  | Number of visible text rows.                                                                                                                               |
@@ -108,6 +109,7 @@ Props that are always overridden internally even if passed: `name` (taken from t
 ```ts
 interface BaseProps {
     label?: string;
+    hint?: string;
     error?: string;
     'data-testid'?: string;
 }
@@ -124,6 +126,7 @@ All test ids are derived from the `data-testid` prop. In the table `{testid}` is
 | -------------------------------------------------- | --------------------------- |
 | Textarea element                                   | `{testid}`                  |
 | Label                                              | `{testid}_label`            |
+| Hint                                               | `{testid}_hint`             |
 | Validation / `error` message (`idx` is zero-based) | `{testid}_error_{idx}`      |
 | Character counter (only with `maxLength`)          | no test id, find it by text |
 

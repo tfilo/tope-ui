@@ -7,6 +7,8 @@ import type { PropsWithChildren, ReactNode } from 'react';
 export type ElementWrapperProps = PropsWithChildren<{
     /** Visible label text for the wrapped element (optional). */
     label?: string;
+    /** Hint displayed beneath the element, above any error messages (optional). */
+    hint?: string;
     /** Error message to display beneath the element (optional). */
     error?: string | string[];
     /** Additional error content displayed beneath the ordinary validation messages. */

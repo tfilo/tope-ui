@@ -17,7 +17,7 @@ const theme = {
  * TextArea component that renders as HTMLTextAreaElement element wrapped by parent div
  * containing optional label and error message.
  */
-export const TextArea: React.FC<TextAreaProps> = ({ id, label, error, 'data-testid': dataTestId, ...props }) => {
+export const TextArea: React.FC<TextAreaProps> = ({ id, label, hint, error, 'data-testid': dataTestId, ...props }) => {
     const _id = useId();
     const textareaId = id || `textarea-${_id}`;
     const hasMaxLenght = props.maxLength !== undefined;
@@ -36,6 +36,7 @@ export const TextArea: React.FC<TextAreaProps> = ({ id, label, error, 'data-test
     return (
         <ElementWrapper
             label={label}
+            hint={hint}
             error={error ?? errors}
             required={props.required}
             disabled={props.disabled}

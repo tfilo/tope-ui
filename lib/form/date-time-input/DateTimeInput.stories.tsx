@@ -617,3 +617,21 @@ export const TodayBorder: Story = {
         await expect(canvas.getByRole('button', { name: '27' })).toHaveClass('bg-primary-light!');
     }
 };
+
+export const WithHint: Story = {
+    args: {
+        label: 'Label',
+        hint: 'This is a hint',
+        error: 'This field is required!'
+    },
+    parameters: {
+        onChange: fn()
+    },
+    play: async ({ canvas }) => {
+        const hint = canvas.getByText('This is a hint');
+        await expect(hint).toBeVisible();
+        await expect(hint).toHaveClass('text-sm', 'text-secondary');
+        // Error is displayed under the hint
+        await expect(hint.nextSibling).toHaveTextContent('This field is required!');
+    }
+};

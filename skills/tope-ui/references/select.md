@@ -133,6 +133,7 @@ Validation is done by TanStack Form validators on the field. `required` is visua
 | `placeholder`      | `string`                                  | No       | -                  | Text shown when a **compact** select has no value. Not used in the regular variant.                                                                        |
 | `getSelectedLabel` | `(option: Option) => string`              | No       | `option.label`     | Label of selected values (tags or compact button). Dropdown labels stay unchanged.                                                                         |
 | `required`         | `boolean`                                 | No       | `false`            | **Visual only**: shows a red asterisk and sets `aria-required`. It does not validate.                                                                      |
+| `hint`             | `string`                                  | No       | -                  | Hint displayed below the field, above any error messages.                                                                                                  |
 | `error`            | `string`                                  | No       | -                  | Externally provided error message. When set (not `undefined`), it **replaces** the field validation errors. Leave it `undefined` to show validator errors. |
 | `disabled`         | `boolean`                                 | No       | `false`            | Disables the trigger button, options and tags. Styled as disabled.                                                                                         |
 | `id`               | `string`                                  | No       | `select-{useId()}` | DOM id of the trigger button (the label points to it). Used as is, without prefix. The options list id is `{id}-options`.                                  |
@@ -173,6 +174,7 @@ interface BaseProps {
     placeholder?: string;
     multiple?: boolean;
     required?: boolean;
+    hint?: string;
     error?: string;
     options: (Option | OptionGroup)[];
     allowEmptyOption?: boolean;
@@ -191,6 +193,7 @@ All test ids are derived from the `data-testid` prop. In the table `{testid}` is
 | ------------------------------------------------------------------------ | ----------------------------- |
 | Trigger button (`role='combobox'`, opens and closes the dropdown)        | `{testid}`                    |
 | Label                                                                    | `{testid}_label`              |
+| Hint                                                                     | `{testid}_hint`               |
 | Validation / `error` message (`idx` is zero-based)                       | `{testid}_error_{idx}`        |
 | Selected value tag, regular variant (`idx` is zero-based, display order) | `{testid}_tag_{idx}`          |
 | Options list (`<ul>` in the dropdown)                                    | `{testid}_options`            |

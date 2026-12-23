@@ -7,7 +7,8 @@ import { useFieldContext } from '../../hooks/form-context';
 import { useSelector } from '@tanstack/react-form';
 
 const theme = {
-    wrapper: 'flex flex-1  flex-row items-center gap-md',
+    wrapper: 'flex-1 flex flex-col gap-sm',
+    switchAndLabel: 'flex flex-row items-center gap-md',
     base: (cursorPointer: boolean = false) =>
         `${cursorPointer ? 'cursor-pointer' : ''} flex h-[28px] w-[48px] items-center rounded-full border-2 transition-colors duration-500 peer-focus-visible:outline-2 peer-focus-visible:outline-primary peer-focus-visible:outline-offset-1`,
     borderColor: (hasError: boolean = false) => {
@@ -50,11 +51,12 @@ const theme = {
     },
     srOnly: 'peer sr-only',
     label: (isDisabled: boolean = false) => `${isDisabled ? 'text-disabled' : 'text-default'} flex flex-row gap-xs`,
+    hint: 'text-sm text-secondary',
     star: (isDisabled: boolean = false) => (isDisabled ? 'text-disabled' : 'text-danger'),
     error: (isDisabled: boolean = false) => (isDisabled ? 'text-disabled' : 'text-danger')
 } as const;
 
-export const Switch: React.FC<SwitchProps> = ({ id, label, error, required, disabled, 'data-testid': dataTestId, ...props }) => {
+export const Switch: React.FC<SwitchProps> = ({ id, label, hint, error, required, disabled, 'data-testid': dataTestId, ...props }) => {
     const _id = useId();
     const baseId = id || _id;
     const inputId = `input-${baseId}`;
@@ -69,13 +71,14 @@ export const Switch: React.FC<SwitchProps> = ({ id, label, error, required, disa
     const hasError = errors.length > 0 || isNotBlank(error);
 
     const hasLabel = isNotBlank(label);
+    const hasHint = isNotBlank(hint);
 
     const borderColor = theme.borderColor(hasError).disabled[sb(!!disabled)].checked[sb(field.state.value)];
     const circleColor = theme.circle.color.disabled[sb(!!disabled)].checked[sb(field.state.value)];
 
     return (
-        <>
-            <div className={theme.wrapper}>
+        <div className={theme.wrapper}>
+            <div className={theme.switchAndLabel}>
                 <input
                     className={theme.srOnly}
                     type='checkbox'
@@ -120,6 +123,16 @@ export const Switch: React.FC<SwitchProps> = ({ id, label, error, required, disa
                     </label>
                 )}
             </div>
+            {hasHint && (
+                <label
+                    htmlFor={inputId}
+                    id={`${inputId}-hint`}
+                    className={theme.hint}
+                    data-testid={dataTestId ? `${dataTestId}_hint` : undefined}
+                >
+                    {hint}
+                </label>
+            )}
             {hasError && (
                 <>
                     {errors.length > 0 ? (
@@ -150,6 +163,6 @@ export const Switch: React.FC<SwitchProps> = ({ id, label, error, required, disa
                     )}
                 </>
             )}
-        </>
+        </div>
     );
 };

@@ -230,3 +230,19 @@ export const MoreCustomOptions: Story = {
         onChange: onChange
     }
 };
+
+export const WithHint: Story = {
+    args: {
+        label: 'Label',
+        hint: 'This is a hint',
+        error: 'This field is required!'
+    },
+    play: async ({ canvas }) => {
+        const hint = canvas.getByText('This is a hint');
+        const error = canvas.getByText('This field is required!');
+        await expect(hint).toBeVisible();
+        await expect(hint).toHaveClass('text-sm', 'text-secondary');
+        // Error is displayed under the hint
+        await expect(error.getBoundingClientRect().top).toBeGreaterThanOrEqual(hint.getBoundingClientRect().bottom);
+    }
+};

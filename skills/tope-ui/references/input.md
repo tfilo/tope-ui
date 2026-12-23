@@ -119,6 +119,7 @@ Validation is done by TanStack Form validators on the field. `required` is visua
 | ------------- | ------------------------------------------------------------ | -------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `label`       | `string`                                                     | No       | -                      | Label rendered above the input and linked to it via `htmlFor`.                                                                                              |
 | `required`    | `boolean`                                                    | No       | `false`                | **Visual only**: shows a red asterisk and sets the native `required` attribute. It does not validate in TanStack Form.                                      |
+| `hint`        | `string`                                                     | No       | -                      | Hint displayed below the field, above any error messages.                                                                                                  |
 | `error`       | `string`                                                     | No       | -                      | Externally provided error message. When set (not `undefined`), it **replaces** the field validation errors. Leave it `undefined` to show validator errors. |
 | `type`        | `InputHTMLAttributes<HTMLInputElement>['type']`              | No       | native default (text)  | Native input type. `'number'` stores `number \| null`, other types store `string`.                                                                          |
 | `startAction` | `InputActionProps \| InputActionProps[]`                     | No       | -                      | Icons or icon buttons displayed before the text. See [Actions](#actions).                                                                                   |
@@ -169,6 +170,7 @@ export interface InputActionProps {
 interface BaseProps {
     type?: InputHTMLAttributes<HTMLInputElement>['type'];
     label?: string;
+    hint?: string;
     error?: string;
     startAction?: Array<Omit<InputActionProps, '_idx' | '_position'>> | Omit<InputActionProps, '_idx' | '_position'>;
     endAction?: Array<Omit<InputActionProps, '_idx' | '_position'>> | Omit<InputActionProps, '_idx' | '_position'>;
@@ -187,6 +189,7 @@ All test ids are derived from the `data-testid` prop. In the table `{testid}` is
 | --------------------------------------------------------------- | ----------------------------- |
 | Input element                                                   | `{testid}`                    |
 | Label                                                           | `{testid}_label`              |
+| Hint                                                            | `{testid}_hint`               |
 | Validation / `error` message (`idx` is zero-based)              | `{testid}_error_{idx}`        |
 | Start action, button or icon (`idx` is zero-based)              | `{testid}_start_action_{idx}` |
 | End action, button or icon (`idx` is zero-based)                | `{testid}_end_action_{idx}`   |

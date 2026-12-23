@@ -98,6 +98,7 @@ Validation is done by TanStack Form validators on the field. `required` is visua
 | ------------- | --------- | -------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `label`       | `string`  | No       | -                      | Label rendered above the field and linked to it via `htmlFor`.                                                                                               |
 | `required`    | `boolean` | No       | `false`                | **Visual only**: shows a red asterisk and sets `aria-required`. It does not validate.                                                                        |
+| `hint`        | `string`  | No       | -                      | Hint displayed below the field, above any error messages.                                                                                                   |
 | `error`       | `string`  | No       | -                      | Externally provided error message. When set (not `undefined`), it **replaces** the field validation errors. Leave it `undefined` to show validator errors.  |
 | `accept`      | `string`  | No       | -                      | Native `accept` attribute of the file picker, e.g. `image/*,.pdf`. Only a hint, users can still pick other files.                                            |
 | `multiple`    | `boolean` | No       | `false`                | Enables multiple file selection. Field value must then be `File[]`.                                                                                          |
@@ -114,7 +115,7 @@ Validation is done by TanStack Form validators on the field. `required` is visua
 - Selecting the same file again works, the native input is cleared after each selection and the files are kept only in form state. Do not rely on native form submission, read the files from the form value.
 - `File` objects are not serializable, send them with `FormData`. The value cannot be restored from server data, so edit forms must handle already stored files separately.
 - `form.reset()` and `setFieldValue` update the displayed tags.
-- Clicking the label or an error message focuses the field.
+- Clicking the label, the hint or an error message focuses the field.
 - Validation errors are displayed only after the field is touched (focus leaves the field or the select button) or after a form submit attempt.
 - Texts (select button title, remove button label, required star description) come from the library localization (`setLocalization`), Slovak by default.
 
@@ -129,6 +130,7 @@ export interface FileInputProps {
     required?: boolean;
     readOnly?: boolean;
     accept?: string;
+    hint?: string;
     error?: string;
     'data-testid'?: string;
     'aria-label'?: string;
@@ -143,6 +145,7 @@ All test ids are derived from the `data-testid` prop. In the table `{testid}` is
 | ------------------------------------------------------------- | ------------------------ |
 | Field showing the tags (`role='textbox'`)                     | `{testid}`               |
 | Label                                                         | `{testid}_label`         |
+| Hint                                                          | `{testid}_hint`          |
 | Validation / `error` message (`idx` is zero-based)            | `{testid}_error_{idx}`   |
 | Select file button                                            | `{testid}_btn`           |
 | Hidden native `<input type='file'>`                           | `{testid}_hidden-input`  |

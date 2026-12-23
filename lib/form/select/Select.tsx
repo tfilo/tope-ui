@@ -10,6 +10,12 @@ import { ElementWrapper } from '../wrapper/ElementWrapper';
 import { selectionTheme as theme } from '../selection-theme';
 import type { SelectProps } from './Select.types';
 
+/** Typed characters are joined into one search until this pause. */
+const SEARCH_RESET_MS = 500;
+
+/** Lowercases text and strips diacritics, so "ces" matches "Česko". */
+const normalizeText = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
 /** A button-like select with local options and Autocomplete's selected-value tags. */
 export const Select: React.FC<SelectProps> = ({
     id,
@@ -50,11 +56,13 @@ export const Select: React.FC<SelectProps> = ({
     const triggerRef = useRef<HTMLButtonElement>(null);
     const popoverRef = useRef<HTMLDivElement>(null);
     const optionsRef = useRef<HTMLUListElement>(null);
+    const searchRef = useRef({ text: '', time: 0 });
 
     // Options are local, so the popover can be shown and focused immediately.
     const handleOptionsOpen = () => {
         if (disabled) return;
         setIsOpen(true);
+        searchRef.current.text = '';
         popoverRef.current?.showPopover();
         optionsRef.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus();
     };
@@ -124,10 +132,28 @@ export const Select: React.FC<SelectProps> = ({
         }
     };
 
+    // Focus the first enabled option starting with the typed text. Repeating one letter moves through its matches.
+    const handleOptionSearch = (e: React.KeyboardEvent<HTMLButtonElement>, buttons: HTMLButtonElement[], index: number) => {
+        const search = searchRef.current;
+        const previousText = e.timeStamp - search.time < SEARCH_RESET_MS ? search.text : '';
+        // Space selects the focused option, unless it continues the typed text.
+        if (e.key === ' ' && previousText === '') return;
+        e.preventDefault();
+
+        const key = normalizeText(e.key);
+        const isRepeated = previousText !== '' && previousText === key;
+        const text = isRepeated ? key : previousText + key;
+        searchRef.current = { text, time: e.timeStamp };
+
+        const candidates = isRepeated ? [...buttons.slice(index + 1), ...buttons.slice(0, index + 1)] : buttons;
+        candidates.find((button) => normalizeText(button.textContent).startsWith(text))?.focus();
+    };
+
     // Traverse enabled options across groups; ArrowUp from the first closes the list.
     const handleOptionKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, option: Option) => {
         const buttons = Array.from(optionsRef.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)') ?? []);
         const index = buttons.indexOf(e.currentTarget);
+        if (e.key.startsWith('Arrow')) searchRef.current.text = '';
         if (e.key === 'ArrowDown') {
             e.preventDefault();
             buttons[Math.min(buttons.length - 1, index + 1)]?.focus();
@@ -146,6 +172,8 @@ export const Select: React.FC<SelectProps> = ({
             e.preventDefault();
             triggerRef.current?.focus();
             handleOptionsClose();
+        } else if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
+            handleOptionSearch(e, buttons, index);
         }
     };
 

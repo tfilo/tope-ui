@@ -301,6 +301,43 @@ export const KeyboardNavigation: Story = {
     }
 };
 
+/** Typing while the list is open focuses the matching option, ignoring case and diacritics. Enter selects it. */
+export const TypeToFind: Story = {
+    args: {
+        label: 'Krajina',
+        options: [
+            { value: 'NZ', label: 'New Zealand' },
+            { value: 'NC', label: 'New Caledonia' },
+            { value: 'CZ', label: 'Česko' },
+            { value: 'SK', label: 'Slovensko' },
+            { value: 'SE', label: 'Švédsko' }
+        ]
+    },
+    parameters: { onChange: fn() },
+    play: async ({ canvas, userEvent, parameters }) => {
+        const trigger = canvas.getByRole('combobox');
+        await userEvent.click(trigger);
+        await userEvent.keyboard('ces');
+        await expect(canvas.getByRole('option', { name: 'Česko' })).toHaveFocus();
+        await expect(parameters.onChange).not.toHaveBeenCalled();
+        await userEvent.keyboard('{Enter}');
+        await expect(canvas.getByRole('button', { name: 'Česko' })).toBeVisible();
+        await expect(parameters.onChange).toHaveBeenCalledTimes(1);
+
+        // Repeating one letter moves through its matches.
+        await userEvent.click(trigger);
+        await userEvent.keyboard('ss');
+        await expect(canvas.getByRole('option', { name: 'Švédsko' })).toHaveFocus();
+        await userEvent.keyboard('{Escape}');
+
+        // A space while typing belongs to the searched text and does not select.
+        await userEvent.click(trigger);
+        await userEvent.keyboard('new c');
+        await expect(canvas.getByRole('option', { name: 'New Caledonia' })).toHaveFocus();
+        await expect(parameters.onChange).toHaveBeenCalledTimes(1);
+    }
+};
+
 export const InsideModal: Story = {
     tags: ['!autodocs'],
     args: {

@@ -134,7 +134,11 @@ export const MixedActionsOnMobile: Story = {
     },
     globals: { viewport: { value: 'mobile1' } },
     play: async ({ args, canvas, userEvent }) => {
-        const title = canvas.getByRole('heading', { name: 'Project details' }).getBoundingClientRect();
+        const heading = canvas.getByRole('heading', { name: 'Project details' });
+        // Headlines are 0.25rem smaller below the tablet breakpoint.
+        await expect(heading).toHaveStyle({ fontSize: '32px', lineHeight: '36px' });
+
+        const title = heading.getBoundingClientRect();
         const iconAction = canvas.getByRole('button', { name: 'Upraviť' });
         const icon = iconAction.getBoundingClientRect();
         const labeled = canvas.getByRole('button', { name: 'Pridať' }).getBoundingClientRect();

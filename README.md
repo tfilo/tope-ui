@@ -130,6 +130,30 @@ once in your application's main css file like this:
 }
 ```
 
+Below the tablet breakpoint, headline font sizes and line heights are 0.25rem smaller. These mobile values
+take precedence over headline sizes set in `@theme`, so to customize them as well, add this after the `@theme` block:
+
+```css
+:root {
+    @variant max-tablet {
+        --text-headline-1: 2rem;
+        --text-headline-1--line-height: 2.25rem;
+
+        --text-headline-2: 1.75rem;
+        --text-headline-2--line-height: 2rem;
+
+        --text-headline-3: 1.5rem;
+        --text-headline-3--line-height: 1.75rem;
+
+        --text-headline-4: 1.25rem;
+        --text-headline-4--line-height: 1.5rem;
+
+        --text-headline-5: 1rem;
+        --text-headline-5--line-height: 1.25rem;
+    }
+}
+```
+
 ## Set up library development
 
 From a checkout of this repository, install the development dependencies:

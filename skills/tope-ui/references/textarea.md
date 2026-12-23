@@ -92,7 +92,7 @@ Props that are always overridden internally even if passed: `name` (taken from t
 ### Behavior notes
 
 - The field value is updated on every keystroke, text is not trimmed.
-- The counter is positioned below the field's border, so keep free space under the component. It counts the same way as the native `maxLength` limit.
+- The counter is positioned below the field's border, the component reserves the space for it. It counts the same way as the native `maxLength` limit.
 - A form-level `onKeyDown` that calls `preventDefault()` on `Enter` (used to stop submitting on Enter) also blocks new lines in a `TextArea`. Skip textareas in it:
 
     ```tsx

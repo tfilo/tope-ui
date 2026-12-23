@@ -12,6 +12,7 @@ export const localization = {
     requiredField: 'Táto položka je poivnná.',
     remove: (name: string) => `Odstrániť ${name}`,
     back: 'Späť',
+    actions: 'Akcie',
     edit: 'Upraviť',
     profile: 'Profil',
     logout: 'Odhlásiť sa',

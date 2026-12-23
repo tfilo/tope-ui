@@ -115,3 +115,23 @@
     --breakpoint-tablet: 48rem; /* 768px */
     --breakpoint-desktop: 80rem; /* 1280px */
 }
+
+/* Smaller headlines on mobile. @theme cannot be nested in a media query, so variables are overridden here. */
+:root {
+    @variant max-tablet {
+        --text-headline-1: 2rem; /* 32px */
+        --text-headline-1--line-height: 2.25rem; /* 36px */
+
+        --text-headline-2: 1.75rem; /* 28px */
+        --text-headline-2--line-height: 2rem; /* 32px */
+
+        --text-headline-3: 1.5rem; /* 24px */
+        --text-headline-3--line-height: 1.75rem; /* 28px */
+
+        --text-headline-4: 1.25rem; /* 20px */
+        --text-headline-4--line-height: 1.5rem; /* 24px */
+
+        --text-headline-5: 1rem; /* 16px */
+        --text-headline-5--line-height: 1.25rem; /* 20px */
+    }
+}

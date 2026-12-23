@@ -76,8 +76,9 @@ dialog::backdrop {
     -webkit-backdrop-filter: blur(15px);
 }
 
-/* Keep compact row action menus readable before their popover changes position. */
-.tope-ui-table-mobile .tope-ui-dropdown {
+/* Keep compact action menus readable before their popover changes position. */
+.tope-ui-table-mobile .tope-ui-dropdown,
+.tope-ui-page-actions .tope-ui-dropdown {
     min-width: max-content;
     max-width: calc(100vw - 32px);
 }

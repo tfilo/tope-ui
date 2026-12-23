@@ -8,8 +8,8 @@ import type { PageProps } from './Page.types';
 
 const theme = {
     page: 'flex flex-1 flex-col gap-lg p-lg pt-xl tablet:pt-3xl',
-    header: 'flex items-center justify-end gap-md mobile:gap-lg',
-    heading: 'flex min-w-0 flex-1 items-center gap-lg',
+    header: 'flex items-center justify-end gap-sm tablet:gap-md desktop:gap-lg',
+    heading: 'flex min-w-0 flex-1 items-center gap-sm tablet:gap-md desktop:gap-lg',
     title: 'min-w-0 wrap-break-word text-headline-1',
     actions: (hasMenu: boolean) => `ml-auto flex shrink-0 flex-row gap-md ${hasMenu ? 'max-mobile:hidden' : ''}`,
     actionsMenu: 'tope-ui-page-actions ml-auto shrink-0 mobile:hidden'

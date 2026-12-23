@@ -6,7 +6,7 @@ Personal React UI component library built with TypeScript, Vite, Tailwind CSS, a
 
 - React and React DOM `^19.3.0`.
 - TanStack React Form `^1.33.0`.
-- Node.js **24.x** is recommended for library development.
+- Node.js >=**26.6** is recommended for library development.
 
 ## Install in an application
 

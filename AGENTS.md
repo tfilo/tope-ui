@@ -4,7 +4,7 @@
 
 TOPE-UI (`@tfilo/tope-ui`) is a personal React UI component library. Read `README.md` and the relevant implementation and stories before making changes.
 
-The stack is React 19, TypeScript, Vite, Tailwind CSS 4, TanStack React Form, and Storybook. Node.js 24.x is recommended. Use npm and the existing `package-lock.json`.
+The stack is React 19, TypeScript, Vite, Tailwind CSS 4, TanStack React Form, and Storybook. Node.js >=26.6 is recommended. Use npm and the existing `package-lock.json`.
 
 ## Priorities and scope
 

@@ -111,7 +111,7 @@ export const WithActions: Story = {
             { label: 'Upraviť', icon: PencilIcon, onClick: fn(), variant: 'outline', disabled: true }
         ],
         'data-testid': 'page',
-        children: 'Actions sit beside the title and wrap to full-width lines on small screens.'
+        children: 'Actions sit beside the title and move into a menu on small screens.'
     },
     play: async ({ args, canvas, userEvent }) => {
         await userEvent.click(canvas.getByRole('button', { name: 'Pridať' }));
@@ -121,8 +121,8 @@ export const WithActions: Story = {
     }
 };
 
-/** On small screens, icon-only actions stay beside the title and labeled actions wrap below it. */
-export const MixedActionsOnMobile: Story = {
+/** On small screens, all actions move into a menu beside the title. */
+export const ActionsMenuOnMobile: Story = {
     args: {
         title: 'Project details',
         onBack: fn(),
@@ -130,25 +130,34 @@ export const MixedActionsOnMobile: Story = {
             { label: 'Pridať', icon: PlusIcon, onClick: fn() },
             { label: 'Upraviť', icon: PencilIcon, onClick: fn(), variant: 'outline', showChildren: false }
         ],
-        children: 'The edit icon stays in the title line, the add button is below.'
+        children: 'The menu contains both the labeled and the icon-only action.'
     },
     globals: { viewport: { value: 'mobile1' } },
     play: async ({ args, canvas, userEvent }) => {
-        const heading = canvas.getByRole('heading', { name: 'Project details' });
         // Headlines are 0.25rem smaller below the tablet breakpoint.
-        await expect(heading).toHaveStyle({ fontSize: '32px', lineHeight: '36px' });
+        await expect(canvas.getByRole('heading', { name: 'Project details' })).toHaveStyle({ fontSize: '32px', lineHeight: '36px' });
+        await expect(canvas.queryByRole('button', { name: 'Pridať' })).not.toBeInTheDocument();
 
-        const title = heading.getBoundingClientRect();
-        const iconAction = canvas.getByRole('button', { name: 'Upraviť' });
-        const icon = iconAction.getBoundingClientRect();
-        const labeled = canvas.getByRole('button', { name: 'Pridať' }).getBoundingClientRect();
-
-        await expect(icon.left).toBeGreaterThanOrEqual(title.right);
-        await expect(icon.top).toBeLessThan(title.bottom);
-        await expect(labeled.top).toBeGreaterThanOrEqual(title.bottom);
-
-        await userEvent.click(iconAction);
+        await userEvent.click(canvas.getByRole('button', { name: 'Akcie' }));
+        await expect(canvas.getByRole('button', { name: 'Pridať' })).toBeVisible();
+        await userEvent.click(canvas.getByRole('button', { name: 'Upraviť' }));
         await expect(args.actions![1].onClick).toHaveBeenCalledOnce();
+    }
+};
+
+/** A single icon-only action stays beside the title, also on small screens. */
+export const SingleIconActionOnMobile: Story = {
+    args: {
+        title: 'Project details',
+        onBack: fn(),
+        actions: [{ label: 'Upraviť', icon: PencilIcon, onClick: fn(), variant: 'outline', showChildren: false }],
+        children: 'The edit icon stays in the title line.'
+    },
+    globals: { viewport: { value: 'mobile1' } },
+    play: async ({ args, canvas, userEvent }) => {
+        await expect(canvas.queryByRole('button', { name: 'Akcie' })).not.toBeInTheDocument();
+        await userEvent.click(canvas.getByRole('button', { name: 'Upraviť' }));
+        await expect(args.actions![0].onClick).toHaveBeenCalledOnce();
     }
 };
 

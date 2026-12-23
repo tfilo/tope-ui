@@ -44,14 +44,15 @@ Page inside a form:
 
 ## Props
 
-| Prop          | Type                                           | Required | Default | Description                                                              |
-| ------------- | ---------------------------------------------- | -------- | ------- | ------------------------------------------------------------------------ |
-| `title`       | `string`                                       | No       | -       | Page title. Not rendered when blank.                                     |
-| `titleType`   | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6'` | No       | `'h1'`  | Heading element of the title. It only changes the element, not the look. |
-| `onBack`      | `() => void \| Promise<void>`                  | No       | -       | Shows a back button before the title and calls it on click.              |
-| `actions`     | `PageAction[]`                                 | No       | -       | Labeled buttons beside the title. See [Actions](#actions).               |
-| `children`    | `ReactNode`                                    | No       | -       | Page content. Children are laid out in a column with a gap.              |
-| `data-testid` | `string`                                       | No       | -       | Base test id. See [Testing](#testing).                                   |
+| Prop           | Type                                           | Required | Default | Description                                                                                                                |
+| -------------- | ---------------------------------------------- | -------- | ------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `title`        | `string`                                       | No       | -       | Page title. Not rendered when blank.                                                                                       |
+| `titleType`    | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6'` | No       | `'h1'`  | Heading element of the title. It only changes the element, not the look.                                                   |
+| `onBack`       | `() => void \| Promise<void>`                  | No       | -       | Shows a back button before the title and calls it on click.                                                                |
+| `actions`      | `PageAction[]`                                 | No       | -       | Labeled buttons beside the title. See [Actions](#actions).                                                                 |
+| `children`     | `ReactNode`                                    | No       | -       | Page content. Children are laid out in a column with a gap.                                                                |
+| `data-testid`  | `string`                                       | No       | -       | Base test id. See [Testing](#testing).                                                                                     |
+| `showChildren` | `boolean`                                      | No       | `true`  | When `false`, only the icon is shown. A **string** child is then used as the button `title` (tooltip and accessible name). |
 
 ### Behavior notes
 

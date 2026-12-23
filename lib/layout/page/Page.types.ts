@@ -10,6 +10,8 @@ export type PageAction = {
     disabled?: boolean;
     /** Defaults to primary. */
     variant?: ButtonProps<'button'>['variant'];
+    /** Defaults to true. */
+    showChildren?: ButtonProps<'button'>['showChildren'];
 };
 
 /**

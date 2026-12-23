@@ -10,7 +10,7 @@ export type PageAction = {
     disabled?: boolean;
     /** Defaults to primary. */
     variant?: ButtonProps<'button'>['variant'];
-    /** Defaults to true. */
+    /** Defaults to true. Set false for an icon-only button, which stays beside the title on small screens. */
     showChildren?: ButtonProps<'button'>['showChildren'];
 };
 
@@ -22,7 +22,7 @@ export type PageProps = PropsWithChildren<{
     // Header element to use, defaults to h1
     titleType?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
     onBack?: () => void | Promise<void>;
-    /** Labeled buttons displayed beside the title, each on its own full-width line on small screens. */
+    /** Buttons displayed beside the title. On small screens, each labeled button gets its own full-width line below it. */
     actions?: PageAction[];
     /** Optional attribute for Playwright testing */
     'data-testid'?: string;

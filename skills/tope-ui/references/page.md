@@ -6,7 +6,7 @@ Use `Page` as the **root element of one screen (route)**: it gives the screen co
 
 - Render one `Page` per route, inside `Content`. Put `Section`, `Grid`, `Table` and form buttons inside it.
 - With `onBack` it shows a back button before the title, for detail and edit screens.
-- With `actions` it shows labeled buttons beside the title, for page-level commands such as Add or Edit. For actions that belong to one block of content, use `Section` `actions` instead.
+- With `actions` it shows labeled or icon-only buttons beside the title, for page-level commands such as Add or Edit. For actions that belong to one block of content, use `Section` `actions` instead.
 - It is a layout component with no form context. For a form screen, the `<form>` element wraps the `Page`, as in the second example below.
 
 ## Import
@@ -49,7 +49,7 @@ Page inside a form:
 | `title`        | `string`                                       | No       | -       | Page title. Not rendered when blank.                                                                                       |
 | `titleType`    | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6'` | No       | `'h1'`  | Heading element of the title. It only changes the element, not the look.                                                   |
 | `onBack`       | `() => void \| Promise<void>`                  | No       | -       | Shows a back button before the title and calls it on click.                                                                |
-| `actions`      | `PageAction[]`                                 | No       | -       | Labeled buttons beside the title. See [Actions](#actions).                                                                 |
+| `actions`      | `PageAction[]`                                 | No       | -       | Buttons beside the title. See [Actions](#actions).                                                                         |
 | `children`     | `ReactNode`                                    | No       | -       | Page content. Children are laid out in a column with a gap.                                                                |
 | `data-testid`  | `string`                                       | No       | -       | Base test id. See [Testing](#testing).                                                                                     |
 | `showChildren` | `boolean`                                      | No       | `true`  | When `false`, only the icon is shown. A **string** child is then used as the button `title` (tooltip and accessible name). |
@@ -63,8 +63,10 @@ Page inside a form:
 ### Actions
 
 - Each action is a `Button` with visible `label` and optional `icon`. `variant` defaults to `'primary'`.
+- With `showChildren: false` and an `icon`, only the icon is shown and `label` becomes the tooltip and accessible name.
 - From the `mobile` breakpoint (512px) up, actions sit side by side on the right of the header row, vertically centered with the title and back button.
-- Below 512px, the back button and title stay on the first line and each action gets its own full-width line below, in the given order.
+- Below 512px, icon-only actions stay on the first line with the back button and title. Each labeled action gets its own full-width line below, in the given order.
+- Put icon-only actions before labeled ones, so the keyboard focus order matches the visual order below 512px.
 
 ## Types
 

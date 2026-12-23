@@ -121,6 +121,33 @@ export const WithActions: Story = {
     }
 };
 
+/** On small screens, icon-only actions stay beside the title and labeled actions wrap below it. */
+export const MixedActionsOnMobile: Story = {
+    args: {
+        title: 'Project details',
+        onBack: fn(),
+        actions: [
+            { label: 'Pridať', icon: PlusIcon, onClick: fn() },
+            { label: 'Upraviť', icon: PencilIcon, onClick: fn(), variant: 'outline', showChildren: false }
+        ],
+        children: 'The edit icon stays in the title line, the add button is below.'
+    },
+    globals: { viewport: { value: 'mobile1' } },
+    play: async ({ args, canvas, userEvent }) => {
+        const title = canvas.getByRole('heading', { name: 'Project details' }).getBoundingClientRect();
+        const iconAction = canvas.getByRole('button', { name: 'Upraviť' });
+        const icon = iconAction.getBoundingClientRect();
+        const labeled = canvas.getByRole('button', { name: 'Pridať' }).getBoundingClientRect();
+
+        await expect(icon.left).toBeGreaterThanOrEqual(title.right);
+        await expect(icon.top).toBeLessThan(title.bottom);
+        await expect(labeled.top).toBeGreaterThanOrEqual(title.bottom);
+
+        await userEvent.click(iconAction);
+        await expect(args.actions![1].onClick).toHaveBeenCalledOnce();
+    }
+};
+
 export const ActionsWithoutTitle: Story = {
     args: {
         actions: [{ label: 'Pridať', icon: PlusIcon, onClick: fn() }],

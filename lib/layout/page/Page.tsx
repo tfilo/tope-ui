@@ -8,10 +8,12 @@ import type { PageProps } from './Page.types';
 
 const theme = {
     page: 'flex flex-1 flex-col gap-lg p-lg pt-xl tablet:pt-3xl',
-    header: 'flex flex-col gap-lg mobile:flex-row mobile:items-center',
-    heading: 'flex min-w-0 flex-1 items-center gap-lg',
+    header: 'flex flex-wrap items-center justify-end gap-md mobile:flex-nowrap mobile:gap-lg',
+    heading: 'flex flex-1 items-center gap-lg mobile:min-w-0',
     title: 'text-headline-1',
-    actions: 'flex flex-col gap-md mobile:ml-auto mobile:shrink-0 mobile:flex-row'
+    // On mobile the buttons are direct items of the wrapping header, so icon-only ones stay beside the title.
+    actions: 'contents mobile:ml-auto mobile:flex mobile:shrink-0 mobile:flex-row mobile:gap-md',
+    actionBtn: (showChildren: boolean) => `min-w-[32px] min-h-[32px] ${showChildren ? 'max-mobile:order-1' : ''}`
 } as const;
 
 /**
@@ -63,6 +65,7 @@ export const Page: React.FC<PageProps> = ({ children, title, titleType = 'h1', o
                                     variant={action.variant ?? 'primary'}
                                     data-testid={dataTestId ? `${dataTestId}_action_${index}` : undefined}
                                     showChildren={action.showChildren}
+                                    additionalClassName={theme.actionBtn(action.showChildren ?? true)}
                                 >
                                     {action.label}
                                 </Button>

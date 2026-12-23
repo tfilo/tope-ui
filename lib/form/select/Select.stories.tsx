@@ -397,3 +397,22 @@ export const CompactPlaceholder: Story = {
         await expect(within(trigger).getByText('Gram (g)', { exact: true })).not.toHaveStyle({ color: 'rgb(153, 153, 153)' });
     }
 };
+
+export const WithHint: Story = {
+    args: {
+        label: 'Label',
+        hint: 'This is a hint',
+        error: 'This field is required!',
+        options: [
+            { value: 'option1', label: 'Option 1' },
+            { value: 'option2', label: 'Option 2' }
+        ]
+    },
+    play: async ({ canvas }) => {
+        const hint = canvas.getByText('This is a hint');
+        await expect(hint).toBeVisible();
+        await expect(hint).toHaveClass('text-sm', 'text-secondary');
+        // Error is displayed under the hint
+        await expect(hint.nextSibling).toHaveTextContent('This field is required!');
+    }
+};

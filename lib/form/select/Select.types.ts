@@ -16,6 +16,8 @@ interface BaseProps {
     multiple?: boolean;
     /** Display the required indicator */
     required?: boolean;
+    /** Optional hint displayed below the component, above any error messages */
+    hint?: string;
     /** Optional error message for select component, if not blank, all input is in danger color */
     error?: string;
     /** Options for the select component */

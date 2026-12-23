@@ -18,6 +18,7 @@ import { selectionTheme as theme } from '../selection-theme';
 export const Autocomplete: React.FC<AutocompleteProps> = ({
     id,
     label,
+    hint,
     error,
     onSearch,
     onFetch,
@@ -430,6 +431,7 @@ export const Autocomplete: React.FC<AutocompleteProps> = ({
     return (
         <ElementWrapper
             label={label}
+            hint={hint}
             error={error ?? errors}
             additionalError={
                 fetchFailed && (

@@ -86,6 +86,7 @@ With time. In `dateTime` mode, picking a day closes the picker by default, so se
 | ------------------------------- | --------------------------------------- | -------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `label`                         | `string`                                | No       | -                                                                            | Label rendered above the input and linked to it via `htmlFor`.                                                                                                                                                                         |
 | `required`                      | `boolean`                               | No       | `false`                                                                      | **Visual only**: shows a red asterisk and sets `aria-required`. It does not validate.                                                                                                                                                  |
+| `hint`                          | `string`                                | No       | -                                                                            | Hint displayed below the field, above any error messages.                                                                                                                                                                              |
 | `error`                         | `string`                                | No       | -                                                                            | Externally provided error message. When set (not `undefined`), it **replaces** the field validation errors. Leave it `undefined` to show validator errors.                                                                             |
 | `type`                          | `'date' \| 'dateTime'`                  | No       | `'date'`                                                                     | Enables time selection and time in the stored value when `'dateTime'`.                                                                                                                                                                 |
 | `inputFormat`                   | `string[]`                              | No       | `['dd.MM.yyyy', 'd.M.yyyy']` / `['dd.MM.yyyy HH:mm:ss', 'd.M.yyyy H:mm:ss']` | date-fns patterns for the text input. At least one is required. First is used for display, the others are also tried when parsing typed text. Defaults come from library `config` (`setConfig`), see notes below.                      |
@@ -131,6 +132,7 @@ export type WeekDayType = (typeof WeekDay)[keyof typeof WeekDay];
 
 interface BaseProps {
     label?: string;
+    hint?: string;
     error?: string;
     type?: 'date' | 'dateTime';
     lastDayInWeek?: WeekDayType;
@@ -154,6 +156,7 @@ All test ids are derived from the `data-testid` prop. In the table `{testid}` is
 | ------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | Input element                                                                   | `{testid}`                                           |
 | Label                                                                           | `{testid}_label`                                     |
+| Hint                                                                            | `{testid}_hint`                                      |
 | Validation / `error` message (`idx` is zero-based)                              | `{testid}_error_{idx}`                               |
 | Open/close calendar button                                                      | `{testid}_btn`                                       |
 | Calendar popover (always in the DOM, content only while open)                   | `{testid}_calendar`                                  |

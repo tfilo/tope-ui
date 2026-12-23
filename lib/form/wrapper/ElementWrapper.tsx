@@ -21,15 +21,17 @@ const theme = {
     },
     component: 'component has-focus:outline-2 outline-primary outline-offset-1',
     label: (isDisabled: boolean = false) => `${isDisabled ? 'text-disabled' : 'text-default'} flex flex-row gap-xs`,
+    hint: 'text-sm text-secondary',
     star: (isDisabled: boolean = false) => (isDisabled ? 'text-disabled' : 'text-danger'),
     error: (isDisabled: boolean = false) => (isDisabled ? 'text-disabled' : 'text-danger')
 } as const;
 
 /**
- * ElementWrapper component is internal wrapper component to construct form elements with label and error message
+ * ElementWrapper component is internal wrapper component to construct form elements with label, hint and error message
  */
 export const ElementWrapper: React.FC<ElementWrapperProps> = ({
     label,
+    hint,
     error,
     additionalError,
     required,
@@ -39,6 +41,7 @@ export const ElementWrapper: React.FC<ElementWrapperProps> = ({
     'data-testid': dataTestId
 }) => {
     const hasLabel = isNotBlank(label);
+    const hasHint = isNotBlank(hint);
     const hasError = Array.isArray(error) ? error.some(isNotBlank) : isNotBlank(error);
     const state = hasError || additionalError ? 'error' : 'default';
 
@@ -63,6 +66,16 @@ export const ElementWrapper: React.FC<ElementWrapperProps> = ({
                 </label>
             )}
             <div className={`${theme.component} ${theme.state[state](disabled)} ${theme.base}`}>{children}</div>
+            {hasHint && (
+                <label
+                    htmlFor={elementId}
+                    id={`${elementId}-hint`}
+                    className={theme.hint}
+                    data-testid={dataTestId ? `${dataTestId}_hint` : undefined}
+                >
+                    {hint}
+                </label>
+            )}
             {hasError &&
                 (Array.isArray(error) ? (
                     <>

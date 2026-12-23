@@ -64,7 +64,7 @@ const InputAction: React.FC<InputActionProps> = ({ 'data-testid': dataTestId, _i
  * Input component that renders as HTMLInputElement element wrapped by parent div
  * containing optional label and error message.
  */
-export const Input: React.FC<InputProps> = ({ id, startAction, endAction, label, error, 'data-testid': dataTestId, ...props }) => {
+export const Input: React.FC<InputProps> = ({ id, startAction, endAction, label, hint, error, 'data-testid': dataTestId, ...props }) => {
     const _id = useId();
     const inputId = id || `input-${_id}`;
 
@@ -81,6 +81,7 @@ export const Input: React.FC<InputProps> = ({ id, startAction, endAction, label,
     return (
         <ElementWrapper
             label={label}
+            hint={hint}
             error={error ?? errors}
             required={props.required}
             disabled={props.disabled}

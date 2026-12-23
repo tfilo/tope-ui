@@ -32,6 +32,9 @@ interface BaseProps {
     /** Optional label for DateTimeInput component */
     label?: string;
 
+    /** Optional hint displayed below the component, above any error messages */
+    hint?: string;
+
     /** Optional error message for DateTimeInput component, if not blank, DateTimeInput is in danger color */
     error?: string;
 

@@ -255,6 +255,7 @@ const formatDate = (
 export const DateTimeInput: React.FC<DateTimeInputProps> = ({
     id,
     label,
+    hint,
     error,
     type = 'date',
     lastDayInWeek = WeekDay.Sunday,
@@ -794,6 +795,7 @@ export const DateTimeInput: React.FC<DateTimeInputProps> = ({
         <>
             <ElementWrapper
                 label={label}
+                hint={hint}
                 error={error ?? errors}
                 required={props.required}
                 disabled={props.disabled}

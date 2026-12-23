@@ -707,3 +707,20 @@ export const BecomeReadOnly: Story = {
         await expect(canvas.getByRole('status')).toHaveTextContent('apple');
     }
 };
+
+export const WithHint: Story = {
+    args: {
+        label: 'Label',
+        hint: 'This is a hint',
+        error: 'This field is required!',
+        onSearch: async () => ({ options, page: 0, hasNextPage: false }),
+        onFetch: async (value) => options.find((option) => option.value === value) ?? null
+    },
+    play: async ({ canvas }) => {
+        const hint = canvas.getByText('This is a hint');
+        await expect(hint).toBeVisible();
+        await expect(hint).toHaveClass('text-sm', 'text-secondary');
+        // Error is displayed under the hint
+        await expect(hint.nextSibling).toHaveTextContent('This field is required!');
+    }
+};

@@ -13,6 +13,8 @@ export interface FileInputProps {
     readOnly?: boolean;
     /** accept attribute for the underlying input element */
     accept?: string;
+    /** Optional hint displayed below the component, above any error messages */
+    hint?: string;
     /** Optional error message for input component, if not blank, all input is in danger color */
     error?: string;
     /** Optional attribute for Playwright testing */

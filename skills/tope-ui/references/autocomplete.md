@@ -101,6 +101,7 @@ Validation is done by TanStack Form validators on the field. Errors are displaye
 | `onFetch`     | `(value: string, abortSignal?: AbortSignal) => Promise<Option \| null>`                                     | Yes      | -                      | Resolves a single option by its value, used to display the current value. See [onFetch contract](#onfetch-contract).                                                         |
 | `label`       | `string`                                                                                                   | No       | -                      | Label rendered above the input and linked to it via `htmlFor`.                                                                                                               |
 | `required`    | `boolean`                                                                                                  | No       | `false`                | **Visual only**: shows a red asterisk and sets `aria-required`. It does not validate, add a validator to the field.                                                          |
+| `hint`        | `string`                                                                                                   | No       | -                      | Hint displayed below the field, above any error messages.                                                                                                                      |
 | `error`       | `string`                                                                                                   | No       | -                      | Externally provided error message. When set (not `undefined`), it **replaces** the field validation errors. Leave it `undefined` to show errors from TanStack Form validators. |
 | `multiple`    | `boolean`                                                                                                  | No       | `false`                | Enables multiple selection. Field value must then be `string[]`.                                                                                                             |
 | `pageSize`    | `number`                                                                                                   | No       | `10`                   | Number of options requested per page. Also controls dropdown height (see [Behavior notes](#behavior-notes)).                                                                 |
@@ -191,6 +192,7 @@ export type OnSearchResult = {
 
 interface BaseProps {
     label?: string;
+    hint?: string;
     error?: string;
     onSearch: (query: string, page: number, pageSize: number, abortSignal: AbortSignal) => Promise<OnSearchResult>;
     onFetch: (value: string, abortSignal?: AbortSignal) => Promise<Option | null>;
@@ -210,6 +212,7 @@ All test ids are derived from the `data-testid` prop. In the table `{testid}` is
 | --------------------------------------------------------------- | ------------------------------ |
 | Input element                                                   | `{testid}`                     |
 | Label                                                           | `{testid}_label`               |
+| Hint                                                            | `{testid}_hint`                |
 | Validation / `error` message (`idx` is zero-based)              | `{testid}_error_{idx}`         |
 | Open/close dropdown button                                      | `{testid}_btn`                 |
 | Selected option tag (`idx` is zero-based, in order of display)  | `{testid}_tag_{idx}`           |

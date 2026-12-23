@@ -23,6 +23,8 @@ interface BaseProps {
     type?: InputHTMLAttributes<HTMLInputElement>['type'];
     /** Optional label for input component */
     label?: string;
+    /** Optional hint displayed below the component, above any error messages */
+    hint?: string;
     /** Optional error message for input component, if not blank, all input is in danger color */
     error?: string;
     /** Optional buttons or icons at start of input */

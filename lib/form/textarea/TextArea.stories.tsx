@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useAppForm } from '../../hooks/form';
 import type { TextAreaProps } from './TextArea.types';
 import { TextArea } from './TextArea';
+import { Section } from '../../layout/section';
 
 const meta = {
     title: 'Form/TextArea',
@@ -141,5 +142,41 @@ export const TextAreaOnly: Story = {
     },
     args: {
         'aria-label': 'Labelless textarea'
+    }
+};
+
+export const WithHint: Story = {
+    args: {
+        label: 'Label',
+        hint: 'This is a hint',
+        error: 'This field is required!'
+    },
+    play: async ({ canvas }) => {
+        const hint = canvas.getByText('This is a hint');
+        await expect(hint).toBeVisible();
+        await expect(hint).toHaveClass('text-sm', 'text-secondary');
+        // Error is displayed under the hint
+        await expect(hint.nextSibling).toHaveTextContent('This field is required!');
+    }
+};
+
+export const WithMaxLengthInSection: Story = {
+    args: {
+        label: 'Note',
+        maxLength: 160
+    },
+    decorators: [
+        (Story) => (
+            <Section title='Section'>
+                <Story />
+            </Section>
+        )
+    ],
+    play: async ({ canvas }) => {
+        const counter = canvas.getByText('0/160');
+        const sectionContent = canvas.getByRole('heading', { name: 'Section' }).parentElement?.nextElementSibling;
+        const spaceUnderCounter = sectionContent!.getBoundingClientRect().bottom - counter.getBoundingClientRect().bottom;
+        // Section padding (12px) stays free under the counter
+        await expect(spaceUnderCounter).toBeGreaterThanOrEqual(12);
     }
 };

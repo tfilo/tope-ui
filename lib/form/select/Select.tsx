@@ -14,6 +14,7 @@ import type { SelectProps } from './Select.types';
 export const Select: React.FC<SelectProps> = ({
     id,
     label,
+    hint,
     error,
     options,
     allowEmptyOption = false,
@@ -189,6 +190,7 @@ export const Select: React.FC<SelectProps> = ({
     return (
         <ElementWrapper
             label={label}
+            hint={hint}
             error={error ?? errors}
             required={required}
             disabled={disabled}

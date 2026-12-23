@@ -28,6 +28,7 @@ const theme = {
 export const FileInput: React.FC<FileInputProps> = ({
     id,
     label,
+    hint,
     error,
     accept,
     multiple,
@@ -83,11 +84,12 @@ export const FileInput: React.FC<FileInputProps> = ({
     };
 
     useEffect(() => {
-        // Simulate accesibility behavior of native file input where clicking on label or error message focuses the input element. This is needed as we are using div as main element instead of native input.
+        // Simulate accesibility behavior of native file input where clicking on label, hint or error message focuses the input element. This is needed as we are using div as main element instead of native input.
         const handleClick = () => {
             document.getElementById(inputId)?.focus();
         };
         document.getElementById(`${inputId}-label`)?.addEventListener('click', handleClick);
+        document.getElementById(`${inputId}-hint`)?.addEventListener('click', handleClick);
         if (hasExternalError) {
             document.getElementById(`${inputId}-error-0`)?.addEventListener('click', handleClick);
         }
@@ -96,12 +98,13 @@ export const FileInput: React.FC<FileInputProps> = ({
         });
         return () => {
             document.getElementById(`${inputId}-label`)?.removeEventListener('click', handleClick);
+            document.getElementById(`${inputId}-hint`)?.removeEventListener('click', handleClick);
             document.getElementById(`${inputId}-error-0`)?.removeEventListener('click', handleClick);
             errors.forEach((_, idx) => {
                 document.getElementById(`${inputId}-error-${idx}`)?.removeEventListener('click', handleClick);
             });
         };
-    }, [inputId, hasExternalError, errors]);
+    }, [inputId, hint, hasExternalError, errors]);
 
     const labeledByArr = [];
     if (hasLabel) {
@@ -118,6 +121,7 @@ export const FileInput: React.FC<FileInputProps> = ({
     return (
         <ElementWrapper
             label={label}
+            hint={hint}
             error={error ?? errors}
             required={required}
             disabled={disabled}
@@ -130,6 +134,7 @@ export const FileInput: React.FC<FileInputProps> = ({
                 role='textbox'
                 aria-label={ariaLabel}
                 aria-labelledby={labeledBy}
+                aria-describedby={isNotBlank(hint) ? `${inputId}-hint` : undefined}
                 aria-required={required}
                 tabIndex={0}
                 onBlur={field.handleBlur}

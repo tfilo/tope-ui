@@ -5,7 +5,7 @@ import type { ButtonProps } from '../../general/button/Button.types';
 
 export type PageAction = {
     label: string;
-    icon?: Icon;
+    icon: Icon;
     onClick: NonNullable<ButtonProps<'button'>['onClick']>;
     disabled?: boolean;
     /** Defaults to primary. */
@@ -22,7 +22,7 @@ export type PageProps = PropsWithChildren<{
     // Header element to use, defaults to h1
     titleType?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
     onBack?: () => void | Promise<void>;
-    /** Buttons displayed beside the title. On small screens they move into a menu, except for a single icon-only button. */
+    /** Buttons displayed beside the title. On small screens a single button shows only its icon, multiple buttons move into a menu. */
     actions?: PageAction[];
     /** Optional attribute for Playwright testing */
     'data-testid'?: string;

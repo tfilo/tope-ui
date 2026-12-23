@@ -62,11 +62,11 @@ Page inside a form:
 
 ### Actions
 
-- Each action is a `Button` with visible `label` and optional `icon`. `variant` defaults to `'primary'`.
-- With `showChildren: false` and an `icon`, only the icon is shown and `label` becomes the tooltip and accessible name.
+- Each action is a `Button` with visible `label` and `icon`, both required. `variant` defaults to `'primary'`.
+- With `showChildren: false`, only the icon is shown and `label` becomes the tooltip and accessible name.
 - From the `mobile` breakpoint (512px) up, actions sit side by side on the right of the header row, vertically centered with the title and back button.
-- Below 512px, the actions are replaced by a "⋮" menu beside the title. Each action is an option with its `label`, `icon`, `disabled` and `onClick`; `variant` is not shown in the menu.
-- A single icon-only action is the exception: it stays a button beside the title on small screens too.
+- Below 512px, a single action stays beside the title and shows only its icon. `label` is then the tooltip and accessible name.
+- Below 512px, two or more actions are replaced by a "⋮" menu beside the title. Each action is an option with its `label`, `icon`, `disabled` and `onClick`; `variant` is not shown in the menu.
 - Action labels must be unique within one `Page`.
 - The menu button text (accessible name and tooltip) is `localization.actions`, `Akcie` by default.
 
@@ -75,7 +75,7 @@ Page inside a form:
 ```ts
 export type PageAction = {
     label: string;
-    icon?: Icon;
+    icon: Icon;
     onClick: NonNullable<ButtonProps<'button'>['onClick']>;
     disabled?: boolean;
     /** Defaults to primary. */
@@ -106,7 +106,7 @@ All test ids are derived from the `data-testid` prop. In the table `{testid}` is
 | Actions menu button              | `{testid}_actions`                |
 | Actions menu option at `{index}` | `{testid}_actions_option_{index}` |
 
-Both the action buttons and the menu are in the DOM. Below 512px use the menu test ids, from 512px up the action button ones.
+The menu exists only with two or more actions, and then both the action buttons and the menu are in the DOM. Below 512px use the menu test ids, from 512px up the action button ones. A single action always uses its action button test id.
 
 Cypress example:
 

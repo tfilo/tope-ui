@@ -10,7 +10,7 @@ const theme = {
     wrapper: 'flex-1 flex flex-col gap-sm',
     switchAndLabel: 'flex flex-row items-center gap-md',
     base: (cursorPointer: boolean = false) =>
-        `${cursorPointer ? 'cursor-pointer' : ''} flex h-[28px] w-[48px] items-center rounded-full border-2 transition-colors duration-500 peer-focus-visible:outline-2 peer-focus-visible:outline-primary peer-focus-visible:outline-offset-1`,
+        `${cursorPointer ? 'cursor-pointer' : ''} flex flex-none h-[28px] w-[48px] items-center rounded-full border-2 transition-colors duration-500 peer-focus-visible:outline-2 peer-focus-visible:outline-primary peer-focus-visible:outline-offset-1`,
     borderColor: (hasError: boolean = false) => {
         return {
             disabled: {
@@ -31,7 +31,7 @@ const theme = {
     },
     circle: {
         base: (value: boolean = false) =>
-            `h-[20px] w-[20px] rounded-full transition-all duration-500 ${value ? 'translate-x-[22px]' : 'translate-x-[2px]'}`,
+            `h-[20px] w-[20px] flex-none rounded-full transition-all duration-500 ${value ? 'translate-x-[22px]' : 'translate-x-[2px]'}`,
         color: {
             disabled: {
                 true: {
